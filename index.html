@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Federal University Of Kashere Student Complaint System</title>
+    <meta name="theme-color" content="#17375E" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="FUK Complaints" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="images/Picture1.png" />
+    <link rel="apple-touch-icon" href="images/icons/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      try {
+        if (
+          !(
+            matchMedia("(display-mode: standalone)").matches ||
+            navigator.standalone ||
+            sessionStorage.getItem("gateSkip")
+          )
+        )
+          document.documentElement.classList.add("gated");
+      } catch (e) {}
+    </script>
+  </head>
+  <body data-page="auth">
+    <!-- Install screen: shown in a normal browser until the app is installed -->
+    <div id="gate" class="gate">
+      <div class="gate-card">
+        <div class="gate-app">
+          <img src="images/icons/icon-192.png" alt="App icon" />
+          <div>
+            <h2>FUK Complaints</h2>
+            <p>Federal University Of Kashere</p>
+          </div>
+        </div>
+        <button id="installBtn" class="btn accent big">Install app</button>
+        <div class="gate-stats">
+          <!-- <div><b>&lt; 1 MB</b><span>Size</span></div>
+          <div><b>Offline</b><span>Works</span></div>
+          <div><b>Free</b><span>Cost</span></div> -->
+        </div>
+        <div class="shots">
+          <img src="images/hero.svg" alt="" /><img
+            src="images/banner.svg"
+            alt=""
+          /><img src="images/matric.svg" alt="" />
+        </div>
+        <p class="gate-about">
+          Report campus problems, follow replies and register your matric
+          number, all from your phone.
+        </p>
+        <div id="installed" class="tip okbox" hidden>
+          <b>Installed!</b> Close this page and open <b>FUK Complaints</b> from
+          your home screen.
+        </div>
+        <div id="howto" class="howto" hidden>
+          <p id="howIos">
+            <b>iPhone / iPad:</b> open this page in Safari, tap the
+            <b>Share</b> button, then <b>Add to Home Screen</b>.
+          </p>
+          <p id="howOther">
+            <b>Android / Chrome:</b> tap the browser menu (three dots), then
+            <b>Install app</b> or <b>Add to Home screen</b>.
+          </p>
+        </div>
+        <button id="skip" class="link">Continue in browser</button>
+      </div>
+    </div>
+
+    <div class="auth">
+      <aside class="auth-side">
+        <img
+          class="logo"
+          src="images/Picture1.png"
+          alt="Federal University Of Kashere logo"
+        />
+        <h1>
+          Got a problem on campus?
+          <span class="hl" style="color: #fff">Say it here.</span>
+        </h1>
+        <p>
+          Report an issue, follow it step by step and hear back from the school,
+          all without queueing at an office.
+        </p>
+        <img
+          class="scene"
+          src="images/hero.svg"
+          alt="Illustration of a school building and two students"
+        />
+      </aside>
+      <main class="auth-main">
+        <section class="card">
+          <div class="tabs">
+            <button class="tab active" data-tab="login">Log in</button
+            ><button class="tab" data-tab="register">Sign up</button>
+          </div>
+          <form id="loginForm" class="form">
+            <label for="le">Email</label
+            ><input
+              id="le"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="you@school.edu"
+            />
+            <label for="lp">Password</label>
+            <div class="pw">
+              <input
+                id="lp"
+                name="password"
+                type="password"
+                required
+                autocomplete="current-password"
+              /><button type="button" aria-label="Show password"></button>
+            </div>
+            <p class="error" role="alert"></p>
+            <button class="btn">Log in</button>
+            <div class="demo">
+              <b>Try it out:</b><br />Student: student@school.edu /
+              student123<br />Admin: admin@school.edu / admin123
+            </div>
+          </form>
+          <form id="registerForm" class="form" hidden>
+            <label for="rn">Full name</label
+            ><input id="rn" name="name" required /> <label for="re">Email</label
+            ><input id="re" name="email" type="email" required />
+            <label for="rp">Password (at least 6 characters)</label>
+            <div class="pw">
+              <input
+                id="rp"
+                name="password"
+                type="password"
+                required
+                autocomplete="new-password"
+              /><button type="button" aria-label="Show password"></button>
+            </div>
+            <label for="rc">Confirm password</label>
+            <div class="pw">
+              <input
+                id="rc"
+                name="confirm"
+                type="password"
+                required
+                autocomplete="new-password"
+              /><button type="button" aria-label="Show password"></button>
+            </div>
+            <p class="error" role="alert"></p>
+            <button class="btn accent">Create my account</button>
+            <p class="meta" style="margin-top: 12px">
+              After you log in, add your matric number on the Matric No. page.
+            </p>
+          </form>
+        </section>
+      </main>
+    </div>
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pwa.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>
